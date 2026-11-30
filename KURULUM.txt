@@ -1,10 +1,10 @@
-tt kurulumu (Windows)
+x kurulumu (Windows)
 
 1) Zip dosyasına sağ tıkla → "Tümünü ayıkla".
-2) Çıkan klasördeki tt.exe dosyasına çift tıkla.
+2) Çıkan klasördeki x.exe dosyasına çift tıkla.
 3) Mavi "Windows bilgisayarınızı korudu" uyarısı çıkarsa: "Ek bilgi" → "Yine de çalıştır".
 4) Açılan pencerede X hesabına gir, sonra takip edilecek hesapları tek tek yaz.
    Bitince boş bırakıp Enter'a bas.
 
 Bitti. Bilgisayar açılınca kendiliğinden çalışır.
-Durumu ve son işlemleri görmek için tt.exe'ye tekrar çift tıkla.
+Durumu ve son işlemleri görmek için x.exe'ye tekrar çift tıkla.
