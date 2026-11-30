@@ -17,6 +17,15 @@ Start-Sleep 6
 Check (Test-Path (Join-Path $tt 'bin\x.exe')) 'binary copied to ~/.tt/bin'
 Check (Test-Path $vbs) 'startup launcher present'
 Check (([Environment]::GetEnvironmentVariable('Path', 'User')) -like '*\.tt\bin*') 'user PATH updated'
+if (-not (Test-Path (Join-Path $tt 'run.pid'))) {
+  Write-Host "DIAG no pid after baslat. vbs:"; Get-Content $vbs
+  Write-Host "DIAG events:"; Get-Content (Join-Path $tt 'events.log') -ErrorAction SilentlyContinue
+  Write-Host "DIAG running vbs by hand"; wscript //B $vbs; Start-Sleep 6
+  Write-Host "DIAG pid now: $(Test-Path (Join-Path $tt 'run.pid'))"; Get-Content (Join-Path $tt 'events.log') -ErrorAction SilentlyContinue
+  Write-Host "DIAG direct run"; $d = Start-Process (Join-Path $tt 'bin\x.exe') -ArgumentList 'run' -PassThru -WindowStyle Hidden; Start-Sleep 6
+  Write-Host "DIAG direct: exited=$($d.HasExited) pid=$(Test-Path (Join-Path $tt 'run.pid'))"; Get-Content (Join-Path $tt 'events.log') -ErrorAction SilentlyContinue
+  exit 1
+}
 $daemon = [int](Get-Content (Join-Path $tt 'run.pid'))
 $p = Get-Process -Id $daemon -ErrorAction SilentlyContinue
 Check ($null -ne $p) "background process alive (pid $daemon)"
