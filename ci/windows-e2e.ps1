@@ -44,7 +44,7 @@ $job = Start-Process (Join-Path $tt 'bin\x.exe') -ArgumentList 'run', '--fast' -
 $exited = $job.WaitForExit(60000)
 Check $exited 'bad session: process exits by itself'
 $st = Get-Content (Join-Path $tt 'state.json') -Raw
-Check ($st -match 'x kur') 'bad session: status tells user to log in again'
+Check ($st -match 'oturumu') 'bad session: status tells user to log in again'
 
 ./x.exe kaldir
 Check (-not (Test-Path (Join-Path $tt 'config.json'))) 'uninstall removes data'
