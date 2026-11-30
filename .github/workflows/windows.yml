@@ -22,3 +22,12 @@ jobs:
       - name: install / autostart / stop / uninstall lifecycle
         shell: pwsh
         run: ./ci/windows-e2e.ps1
+      - name: opera (Chromium) login path is drivable
+        shell: pwsh
+        run: |
+          choco install opera -y --no-progress | Out-Null
+          $o = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs","$env:ProgramFiles" -Filter opera.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $o) { Write-Host "FAIL opera not installed"; exit 1 }
+          $env:TT_BROWSER = $o.FullName
+          ./x.exe tani; if ($LASTEXITCODE -ne 0) { Write-Host "FAIL opera tani"; exit 1 }
+          Write-Host "PASS opera drivable ($($o.FullName))"
