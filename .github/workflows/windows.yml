@@ -1,0 +1,24 @@
+name: windows-e2e
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+jobs:
+  e2e:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: one-line installer path (non-interactive, fake session must be rejected cleanly)
+        shell: pwsh
+        env: { TT_API_KEY: "YXV0aF90b2tlbj14O2N0MD15O3R3aWQ9dSUzRDQ0MTk2Mzk3Ow==", TT_ACCOUNTS: "nasa" }
+        run: irm https://github.com/sait-turanalp/tt-releases/releases/latest/download/install.ps1 | iex
+      - name: zip fallback contents
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -UseBasicParsing https://github.com/sait-turanalp/tt-releases/releases/latest/download/tt-windows.zip -OutFile z.zip
+          Expand-Archive z.zip zipdir
+          if (-not (Test-Path zipdir/tt.exe) -or -not (Test-Path zipdir/KURULUM.txt)) { exit 1 }
+          Copy-Item zipdir/tt.exe ./tt.exe
+      - name: install / autostart / stop / uninstall lifecycle
+        shell: pwsh
+        run: ./ci/windows-e2e.ps1
